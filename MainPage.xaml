@@ -1,0 +1,233 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="RamirezPabloVeterinariaMAUI.MainPage"
+    Title="Dueños"
+    BackgroundColor="#F0F5F3">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18,20" Spacing="16">
+
+            <!-- ENCABEZADO -->
+            <Border BackgroundColor="#187B66"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="5">
+
+                    <Label Text="VETERINARIA - PABLO RAMIREZ"
+                           TextColor="White"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="Administración de dueños"
+                           TextColor="#D9F5EA"
+                           FontSize="15"
+                           HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- FORMULARIO -->
+            <Border BackgroundColor="White"
+                    Stroke="#DBE7E1"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="18">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Datos del dueño"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#173D33"/>
+
+                    <Label Text="ID"
+                           FontAttributes="Bold"
+                           TextColor="#466358"/>
+
+                    <Entry x:Name="IdEntry"
+                           Placeholder="Automático"
+                           IsReadOnly="True"
+                           Keyboard="Numeric"
+                           BackgroundColor="#F0F5F3"
+                           TextColor="#183B31"/>
+
+                    <Label Text="Nombre completo"
+                           FontAttributes="Bold"
+                           TextColor="#466358"/>
+
+                    <Entry x:Name="NombreEntry"
+                           Placeholder="Nombre del dueño"
+                           BackgroundColor="#F0F5F3"
+                           TextColor="#183B31"/>
+
+                    <Label Text="Teléfono"
+                           FontAttributes="Bold"
+                           TextColor="#466358"/>
+
+                    <Entry x:Name="TelefonoEntry"
+                           Placeholder="Número de teléfono"
+                           Keyboard="Telephone"
+                           BackgroundColor="#F0F5F3"
+                           TextColor="#183B31"/>
+
+                    <Label Text="Dirección"
+                           FontAttributes="Bold"
+                           TextColor="#466358"/>
+
+                    <Entry x:Name="DireccionEntry"
+                           Placeholder="Dirección del dueño"
+                           BackgroundColor="#F0F5F3"
+                           TextColor="#183B31"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- BOTONES CRUD -->
+            <Border BackgroundColor="White"
+                    Stroke="#DBE7E1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Operaciones"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#173D33"/>
+
+                    <Grid ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="10"
+                          RowSpacing="10">
+
+                        <Button x:Name="cmdCrear"
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Text="Insertar"
+                                BackgroundColor="#187B66"
+                                TextColor="White"
+                                CornerRadius="12"
+                                Clicked="cmdCrear_Clicked"/>
+
+                        <Button x:Name="cmdLeer"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Text="Leer"
+                                BackgroundColor="#397FA3"
+                                TextColor="White"
+                                CornerRadius="12"
+                                Clicked="cmdLeer_Clicked"/>
+
+                        <Button x:Name="cmdActualizar"
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Text="Actualizar"
+                                BackgroundColor="#D99332"
+                                TextColor="White"
+                                CornerRadius="12"
+                                Clicked="cmdActualizar_Clicked"/>
+
+                        <Button x:Name="cmdBorrar"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Text="Borrar"
+                                BackgroundColor="#C64D4D"
+                                TextColor="White"
+                                CornerRadius="12"
+                                Clicked="cmdBorrar_Clicked"/>
+
+                    </Grid>
+
+                    <!-- BOTON LIMPIAR -->
+                    <Button x:Name="cmdLimpiar"
+                            Text="Limpiar campos"
+                            BackgroundColor="#64748B"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Clicked="cmdLimpiar_Clicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- LISTADO DE DUEÑOS -->
+            <Border BackgroundColor="White"
+                    Stroke="#DBE7E1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Dueños registrados"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#173D33"/>
+
+                    <Label Text="Selecciona un dueño para ver sus datos o mascotas."
+                           FontSize="13"
+                           TextColor="#71867C"/>
+
+                    <CollectionView x:Name="DuenosCollectionView"
+                                    HeightRequest="170"
+                                    SelectionMode="Single"
+                                    SelectionChanged="DuenosCollectionView_SelectionChanged">
+
+                        <CollectionView.EmptyView>
+                            <Label Text="No hay dueños registrados."
+                                   TextColor="#71867C"
+                                   HorizontalOptions="Center"
+                                   Margin="0,20"/>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border BackgroundColor="#F0F7F3"
+                                        Stroke="#D6E7DD"
+                                        StrokeShape="RoundRectangle 12"
+                                        Padding="12"
+                                        Margin="0,4">
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label Text="{Binding Nombre}"
+                                               FontSize="17"
+                                               FontAttributes="Bold"
+                                               TextColor="#173D33"/>
+
+                                        <Label Text="{Binding Telefono, StringFormat='Teléfono: {0}'}"
+                                               FontSize="13"
+                                               TextColor="#607A6D"/>
+
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                    <Button x:Name="cmdMascotas"
+                            Text="Ver mascotas del dueño"
+                            BackgroundColor="#187B66"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="12"
+                            HeightRequest="50"
+                            Clicked="cmdMascotas_Clicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Sistema de gestión veterinaria"
+                   HorizontalOptions="Center"
+                   TextColor="#80968C"
+                   FontSize="12"
+                   Margin="0,0,0,10"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
